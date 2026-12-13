@@ -1,8 +1,8 @@
 # Git-Branches als Buslinie
 
-Stand: **13. November 2026**. Die farbigen Linien zeigen die tatsächlichen Abzweigungen und Zusammenführungen der Spielfunktionen. GitHub stellt das Mermaid-Diagramm direkt als Grafik dar.
+Stand: **Dialog-Teststand auf `feature/dialog`**. Die farbigen Linien zeigen die tatsächlichen Abzweigungen und Zusammenführungen der Spielfunktionen. GitHub stellt das Mermaid-Diagramm direkt als Grafik dar.
 
-Die Übersicht zeigt den **Spielstand nach PR #6 und die neue Funkgerät-Vorschau**. Sie fasst Zwischenstände zusammen; die angegebenen Commit-IDs bezeichnen Spielstände. Die anschließenden reinen Dokumentationscommits auf den einzelnen Branches sind nicht eingezeichnet.
+Die Übersicht zeigt den **Spielstand mit Einsatzkräften und ersten Dialogen**. Sie fasst Zwischenstände zusammen; die angegebenen Commit-IDs bezeichnen Spielstände. Die anschließenden reinen Dokumentationscommits auf den einzelnen Branches sind nicht eingezeichnet.
 
 ```mermaid
 gitGraph LR:
@@ -54,6 +54,9 @@ gitGraph LR:
     checkout "feature/policeWalkieTalkie"
     commit id: "0535d94" tag: "LCD-Funkgeraet"
     commit id: "786f5cf" tag: "Einsatzkraefte"
+    branch "feature/dialog"
+    checkout "feature/dialog"
+    commit id: "bfbce1e" tag: "Erste Dialoge"
 ```
 
 **So liest du die Buslinie:** Jede Linie ist ein Branch, Punkte sind ausgewählte Commits. Eine Abzweigung startet einen Feature-Branch; eine zurücklaufende Verbindung übernimmt Änderungen. Die Verbindung von `develop` zu `feature/vehicleDamage` zeigt die damalige Aktualisierung des Feature-Branches mit der erweiterten Fahrzeugdurchsuchung, bevor die Fahrzeugschäden nach `develop` übernommen wurden.
@@ -64,12 +67,12 @@ gitGraph LR:
 | --- | --- | --- |
 | `main` | Stabiler Ausgangsstand; spätere Spielfunktionen noch nicht übernommen | `efe140c` – Straße und Parkbucht |
 | `develop` | Integrationsbranch inklusive Körperphysik, NPC-Testszene und neuer Projektstruktur | `10a85f7` – PR #6 übernommen |
+| `feature/dialog` | Laufende Gesprächsgrundlage vom Funk-/Einsatzkräfte-Branch | `bfbce1e` – Bobby, Steve und englische Untertitel |
 | `feature/policeWalkieTalkie` | Laufende Funk- und Einsatzanforderungen | `786f5cf` – Kontingente, Einsatzfahrzeuge, Besatzungen und HUD |
-| `feature/projectStructure` | Bereits in `develop` zusammengeführt, Remote-Branch noch vorhanden | `4f5cee5` – Projektstruktur und Code-Dokumentation |
 | `feature/vehicleDamage` | Bereits in `develop` zusammengeführt, Remote-Branch noch vorhanden | `d7db46c` – Fahrzeugschäden inklusive damaligem `develop` |
 | `feature/extendedVehicleSearch` | Bereits in `develop` zusammengeführt, Remote-Branch noch vorhanden | `5384bec` – Gegenstände direkt im Fahrzeug untersuchen |
 
-`feature/fundamentals`, `feature/vehicleSearches` und `feature/bodPhysics` sind auf GitHub bereits gelöscht. Ihre historischen Linien bleiben im Diagramm sichtbar. Die Dokumentation legt diese Branches nicht erneut an. `feature/bodPhysics` ist die tatsächliche Schreibweise des vorhandenen Branches.
+`feature/fundamentals`, `feature/vehicleSearches`, `feature/bodPhysics` und `feature/projectStructure` sind auf GitHub bereits gelöscht. Ihre historischen Linien bleiben im Diagramm sichtbar. Die Dokumentation legt diese Branches nicht erneut an. `feature/bodPhysics` ist die tatsächliche Schreibweise des vorhandenen Branches.
 
 ## Zusammenführungen
 
