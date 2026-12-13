@@ -83,6 +83,7 @@ func available(index: int) -> bool:
 func allowed() -> bool:
 	return (
 		not scene.aerial
+		and not (is_instance_valid(scene.dialogue) and scene.dialogue.active)
 		and not scene.interaction_open
 		and not scene.radio_open
 		and not scene.inventory_view.visible

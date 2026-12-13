@@ -29,7 +29,7 @@ func advance_car(car: Node, until: int, frames := 6000) -> void:
 
 ## Prüft den vollständigen Szenarioablauf und beendet den Prozess mit dem gesammelten Ergebnis.
 func run() -> void:
-	var scene = load("res://game/world/main.tscn").instantiate()
+	var scene = preload("res://tests/support/vehicle_fixture.gd").create_scene()
 	root.add_child(scene)
 	await physics_frame
 	var car = scene.traffic.cars[0]

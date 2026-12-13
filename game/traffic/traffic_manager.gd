@@ -21,33 +21,16 @@ const ROSTER := [
 		"height": 1.65
 	},
 	{
-		"driver": "Nora Beck",
-		"plate": "TS NB 217",
+		"driver": "Steve Queen",
+		"plate": "TS SQ 447",
 		"model": "Kleinwagen",
 		"kind": "hatch",
 		"color": "c9a452",
 		"length": 3.5,
 		"height": 1.65
 	},
-	{
-		"driver": "Erik Sommer",
-		"plate": "TS ES 308",
-		"model": "Transporter",
-		"kind": "van",
-		"color": "d8d1bc",
-		"length": 5.0,
-		"height": 2.35
-	},
-	{
-		"driver": "Mara Wolf",
-		"plate": "TS MW 412",
-		"model": "Pickup",
-		"kind": "pickup",
-		"color": "a55f51",
-		"length": 4.8,
-		"height": 1.9
-	},
 ]
+var roster: Array[Dictionary] = []
 var cars: Array[TrafficCar] = []
 var controlled_car: TrafficCar
 var selected_car: TrafficCar
@@ -59,8 +42,10 @@ var roster_index := 0
 func _ready() -> void:
 	# Manager computes speed limits before vehicle physics.
 	process_physics_priority = -10
-	for z in [52.0, 19.0, -14.0, -47.0]:
-		spawn_next(z)
+	if roster.is_empty():
+		roster.assign(ROSTER)
+	for index in range(roster.size()):
+		spawn_next(52.0 - float(index) * 33.0)
 
 
 ## Erzeugt einen noch nicht aktiven Fahrer des festen Bestands bei freier Einfahrt.
@@ -72,9 +57,9 @@ func spawn_next(z := 52.0) -> bool:
 			and existing.position.x < 4.0
 		):
 			return false
-	for offset in range(ROSTER.size()):
-		var index := (roster_index + offset) % ROSTER.size()
-		var data: Dictionary = ROSTER[index]
+	for offset in range(roster.size()):
+		var index := (roster_index + offset) % roster.size()
+		var data: Dictionary = roster[index]
 		if in_custody.has(data.driver):
 			continue
 		var present := false
@@ -100,7 +85,7 @@ func spawn_next(z := 52.0) -> bool:
 		car.start_z = z
 		add_child(car)
 		cars.append(car)
-		roster_index = (index + 1) % ROSTER.size()
+		roster_index = (index + 1) % roster.size()
 		return true
 	return false
 

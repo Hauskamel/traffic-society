@@ -3,6 +3,15 @@
 
 extends RefCounted
 const PEOPLE := {
+	"Steve Queen":
+	{
+		"birth": "17.09.1978",
+		"number": "TS-F-44778",
+		"issued": "04.06.2022",
+		"expires": "04.06.2037",
+		"holder": "Steve Queen",
+		"first_registration": "15.08.2019"
+	},
 	"Bobby Mayer":
 	{
 		"birth": "14.03.1987",

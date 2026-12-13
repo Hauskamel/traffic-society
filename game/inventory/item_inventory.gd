@@ -27,6 +27,8 @@ static func for_driver(driver_name: String) -> RefCounted:
 	var inventory := new()
 	inventory.capacity = 8
 	var notes := {
+		"Steve Queen":
+		"Universitaetscafeteria · 4,80 Euro\nAuf der Rueckseite: Vorlesung vorbereiten, Hoersaal 2.",
 		"Bobby Mayer":
 		"Tankstelle Nord · 47,20 Euro\nNotiz auf der Rueckseite: Freitag, 18 Uhr – alte Werkstatt.",
 		"Nora Beck":

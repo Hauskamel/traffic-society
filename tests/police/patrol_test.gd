@@ -37,7 +37,7 @@ func step() -> void:
 ## Prüft den gewählten Fahrerfall einschließlich optionaler Kontrolle am Straßenrand.
 func scenario(index: int, roadside := false) -> void:
 	stages.clear()
-	scene = load("res://game/world/main.tscn").instantiate()
+	scene = preload("res://tests/support/vehicle_fixture.gd").create_scene()
 	root.add_child(scene)
 	scene.set_physics_process(false)
 	scene.traffic.set_physics_process(false)
