@@ -20,7 +20,7 @@ func _initialize() -> void:
 
 ## Prüft den vollständigen Szenarioablauf und beendet den Prozess mit dem gesammelten Ergebnis.
 func run() -> void:
-	var scene = load("res://game/world/main.tscn").instantiate()
+	var scene = preload("res://tests/support/vehicle_fixture.gd").create_scene()
 	root.add_child(scene)
 	scene.inventory_view.open_view(
 		scene.player_inventory, scene.traffic.cars[0].inventory, "Bobby Mayer"

@@ -17,6 +17,8 @@ Ein kompakter 3D-Prototyp für ein Polizeikontrollspiel: Verkehr aus der Vogelpe
 
 ## Projektstatus
 
+**Aktueller Stand auf `feature/dialog`:** Im normalen Verkehr erscheinen nur Bobby Mayer und Steve Queen. Der Branch setzt auf dem zuletzt entwickelten Funk-/Einsatzkräfte-Stand auf. Ältere Abschnitte mit vier Zivilfahrern beschreiben frühere Ausbaustufen; die Vier-Modell-Prüfdaten sind ausschließlich in `tests/support/` hinterlegt.
+
 `develop` enthält die Grundlagen, Fahrzeugdurchsuchungen, Fahrzeugschäden und die über PR #5 zusammengeführte Körperphysik inklusive bewaffneter NPC-Testszene, Spielerschaden, Ausrollen und Glasdurchschüssen. `main` bleibt beim Ausgangsprototyp.
 
 Verkehr, Fahreraktionen, Inventare, Dokumentenansicht, Waffen und Streifenabholung bleiben verfügbar. Die folgenden Abschnitte dokumentieren die einzelnen Ausbaustufen.
@@ -505,3 +507,29 @@ Die Anzeige liegt unter `game/police/walkie_talkie_view.gd`. `emergency_dispatch
 ![Angeforderte Einsatzfahrzeuge und Besatzungen](docs/images/emergency_units.png)
 
 Prüfung: `tests/police/emergency_dispatch_test.gd` kontrolliert beide Limits, verzögerten/entzerrten Spawn, vier Fahrzeuge mit insgesamt zehn Einsatzkräften, Sitzverteilung, Trage, Blaulicht, schnelles Aussteigen und Bewegung. Funkgerät-, Streifen-, Fahrer-, Verkehrs- und Konfrontationsprüfungen bestehen weiterhin. Grafische Prüfung unter Godot 4.6.3/Linux; Windows/Godot 4.7.2 vor Ort noch zu testen.
+
+
+## Erste Gespräche zum Fahrtgrund
+
+Ein Fahrzeug wie gewohnt anhalten und am Fahrerfenster oder beim ausgestiegenen Fahrer mit **E** das Kontrollmenü öffnen. Dort **„Grund für Fahrt fragen“** wählen. Die Frage ist pro Person und laufender Hauptspiel-Sitzung nur einmal verfügbar. Bei einer erneuten Durchfahrt derselben Person bleibt sie verbraucht.
+
+Die Gesprächsuntertitel stehen unten mittig **oberhalb der Inventarleiste**. Zunächst spricht der Officer, danach der NPC. Die Zeilen wechseln nach einer angepassten Lesedauer automatisch; **E oder Leertaste** können nach kurzer Mindestanzeige zur nächsten Zeile wechseln. Währenddessen bleiben Blickbewegungen möglich, Bewegung und konkurrierende Aktionen sind gesperrt. Die Welt läuft weiter. Wird die Person verletzt oder entfernt, endet die Anzeige.
+
+Alle gesprochenen Texte sind Englisch. Die Polizeifrage wird aus genau drei Varianten gewählt:
+
+- “Where are you headed today?”
+- “Could you tell me where you're going?”
+- “What's the reason for your trip today?”
+
+Jeder Fahrer hat vorerst genau eine Antwort:
+
+- **Bobby Mayer**, unsicher und nervös: “I, uh... I'm just going to the pharmacy. Picking up a prescription for my grandma. That's all.”
+- **Steve Queen**, auf dem Weg zu seiner eigenen Vorlesung: “I'm on my way to the university. I'm giving a lecture there.”
+
+![Bobbys englische Untertitel über der Inventarleiste](docs/images/dialogue_bobby.png)
+
+Nach dieser Konversation gibt es keinen Folgedialog, keine Mission und keine automatische Fahrzeugfreigabe. Die Gesprächsfrage verschwindet, während die übrigen Kontrollaktionen erhalten bleiben. Das bestehende Aktionsmenü bleibt deutsch; es ist kein gesprochener Dialogtext. Sprachausgabe und Gesprächsanimationen sind nicht Teil dieses Schritts.
+
+Die festen Texte liegen in `game/dialogue/trip_dialogue_data.gd`, Anzeige und Einmaligkeitszustand in `game/dialogue/trip_dialogue.gd`. Steves Dokumente passen zu seiner Identität; sein Inventar enthält eine feste Notiz zur Vorlesung. Das normale Verkehrsaufkommen besteht ausschließlich aus diesen zwei vorbereiteten Personen mit jeweils einem Fahrzeug. Prototypen und über Funk explizit angeforderte Einsatzkräfte bleiben separat verfügbar.
+
+Prüfung: `tests/dialogue/trip_dialogue_test.gd` prüft den tatsächlichen Zwei-Personen-Bestand, drei Polizeifragen, feste Antworten, Menüweg, Untertitelposition, Ablauf ohne Folgeaktion und Einmaligkeit trotz Fahrerreset. Frühere Fahrzeugprüfungen verwenden explizit `tests/support/vehicle_fixture.gd`, damit ihre Vier-Modell-Abdeckung keine alten NPCs in den Spielbestand zurückbringt. Dialog-, Verkehrs-, Fahrer-, Glas-/Einsatzkräfte- und Konfrontationsprüfungen sowie grafische Menü-/Dokumentenprüfungen wurden unter Godot 4.7.2/Linux ausgeführt.

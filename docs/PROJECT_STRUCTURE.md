@@ -22,6 +22,7 @@ traffic-society/
 │   ├── inventory/                # Inventardaten, Oberfläche und Gegenstandsvorschau
 │   ├── inspection/               # Ladungsziele, Behältermodelle und Untersuchung
 │   ├── documents/                # Dokumentdaten, Karten und Prüfungsmodus
+│   ├── dialogue/                 # Englische Gesprächsdaten, Ablauf und Untertitel
 │   └── police/                   # Funk, Einsatzanforderungen, Besatzungen und Abholung
 ├── prototypes/                   # Isolierte Entwicklungsumgebungen
 │   ├── body_physics/             # Physiklabor mit eigener Szene und Steuerung
@@ -84,3 +85,10 @@ godot --fixed-fps 60 --path . --script res://tests/prototypes/combat_test.gd
 ```
 
 Entwicklungsabhängigkeiten und reproduzierbare Formatierung sind in [CODE_STYLE.md](CODE_STYLE.md) beschrieben. Python und der Formatter werden nur für Entwicklungsarbeiten benötigt, nicht zum Starten des Godot-Spiels.
+
+
+## Szenenbestand und Testdaten
+
+Die Standard-Hauptszene enthält Bobby Mayer und Steve Queen. `traffic_roster` ist eine optionale Szenenkonfiguration; ein leerer Wert verwendet diesen Zwei-Personen-Bestand. Historische Vier-Modell-Tests erzeugen die Szene über `tests/support/vehicle_fixture.gd` und setzen ihren eigenen Bestand explizit vor `_ready`. Diese Fixtures werden vom Spiel nicht geladen.
+
+`game/dialogue/` trennt verfasste englische Texte vom zustandsbehafteten Ablauf. Das Kontrollmenü entscheidet über den Einstieg, das Dialogmodul über Einmaligkeit und Anzeige. Die übrigen Kontrollaktionen bleiben außerhalb des Dialogmoduls.

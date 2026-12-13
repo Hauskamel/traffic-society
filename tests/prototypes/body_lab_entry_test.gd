@@ -19,7 +19,7 @@ func check(ok: bool, text: String) -> void:
 
 ## Prüft den vollständigen Szenarioablauf und beendet den Prozess mit dem gesammelten Ergebnis.
 func run() -> void:
-	var game = load("res://game/world/main.tscn").instantiate()
+	var game = preload("res://tests/support/vehicle_fixture.gd").create_scene()
 	root.add_child(game)
 	current_scene = game
 	game.document_view.open_view(game.traffic.cars[0])

@@ -628,6 +628,16 @@ Neue Module: `game/police/emergency_dispatch.gd`, `emergency_vehicle.gd`, `blue_
 
 Prüfung: neuer Ablauf prüft drei statt vier Knöpfe, unmittelbaren Kontingentverbrauch, maximal vier Fahrzeuge/zehn Figuren, keinen Spawn vor zehn Sekunden, Warteschlange bei belegter Einfahrt, individuelle Stellplätze, sämtliche Besatzungen außerhalb der Fahrzeuge, aktive wechselnde Blaulichter, Trage, Feuerwehr-Sitzverteilung und tatsächliches Umherlaufen. Bestehende Funk-, Streifen-, Fahrer-, Verkehrs- und Konfrontationsprüfungen sowie die grafische Polizeiinteraktion wurden geprüft. Formatierung/Ressourcen und grafische Sichtprüfung gehören zum Abschluss. Godot 4.6.3/Linux; Windows noch vor Ort prüfen.
 
+## Erste Fahrtgrund-Gespräche · feature/dialog
+
+Der Branch startet vom aktuellen `feature/policeWalkieTalkie`, um die noch nicht nach `develop` übernommenen Einsatzkräfte zu erhalten. Andere Branches werden nicht zusammengeführt. Der zivile Standardbestand ist auf Bobby Mayer und Steve Queen begrenzt. Steve fährt zu einer Vorlesung, die er selbst gibt; passende Dokumentdaten und eine feste Inventarnotiz sind ergänzt. Die bisherigen Fahrzeugvarianten bleiben für Regressionstests in einem expliziten Prüfszenenbestand, nicht im normalen Verkehr.
+
+Die Kontrollaktion „Grund für Fahrt fragen“ startet einen Austausch mit drei möglichen englischen Officer-Fragen und je einer englischen Antwort. Bobby formuliert zögerlich die Behauptung, für seine Oma ein Rezept in der Apotheke abzuholen. Steve erklärt seine eigene Vorlesung. Separate Module halten Textdaten und Untertitel-/Ablaufzustand auseinander. Die Anzeige steht mittig unten über der Hotbar und zeigt nacheinander Sprecher und Text. Lesedauer ist textabhängig; E/Leertaste können nach 0,35 Sekunden weiterschalten. Bewegung, Waffen und konkurrierende Interaktionen sind währenddessen gesperrt; Blick und Welt laufen weiter.
+
+Die Frage wird beim Start pro Namen für die Sitzung verbraucht. Reset oder erneute Durchfahrt derselben Figur stellt sie nicht wieder her; eine neue Hauptspiel-Sitzung tut dies. Verletzung oder Entfernen unterbricht das Gespräch. Es gibt keine Folgefragen, Missionsauslösung oder automatische Freigabe. Bestehende Fahrzeug-/Personenaktionen bleiben nutzbar. Es wurden weder Sprachausgabe noch neue Gesprächsanimationen eingebaut.
+
+Prüfung unter Godot 4.7.2/Linux: neue Prüfung des echten Zwei-NPC-Bestands, aller drei Fragen und beider Antworten, des tatsächlichen Menüeinstiegs, der mittigen Untertitelposition über der Inventarleiste, automatischen Beendigung, einmaligen Verfügbarkeit und Verletzungsunterbrechung. Grafische Aufnahmen prüfen Officer-, Bobby- und Steve-Zeile. Verkehrs-, Fahrer-, Glasdurchdringungs-, Einsatzkräfte- und Konfrontationsregressionen sowie grafische Menü-/Dokumentenprüfungen bestanden. Formatierungs- und Ressourcenprüfung melden keine Abweichung. Windows vor Ort noch zu prüfen.
+
 ## Dokumentationsregel
 
 Jeder umgesetzte Schritt ergänzt diese Datei um Verhalten, relevante technische Entscheidungen, tatsächliche Prüfung und offene Punkte. Geplante Funktionen werden nicht als abgeschlossen dokumentiert.

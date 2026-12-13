@@ -23,7 +23,7 @@ func frames(count: int) -> void:
 
 ## Prüft Limits, jede Besatzung und die spätere Bewegung ohne Fachaufgaben.
 func run() -> void:
-	var scene = load("res://game/world/main.tscn").instantiate()
+	var scene = preload("res://tests/support/vehicle_fixture.gd").create_scene()
 	root.add_child(scene)
 	scene.set_physics_process(false)
 	scene.set_process(false)

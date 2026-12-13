@@ -43,7 +43,7 @@ func capture(name: String) -> void:
 
 ## Prüft den vollständigen Szenarioablauf und beendet den Prozess mit dem gesammelten Ergebnis.
 func run() -> void:
-	var scene = load("res://game/world/main.tscn").instantiate()
+	var scene = preload("res://tests/support/vehicle_fixture.gd").create_scene()
 	root.add_child(scene)
 	scene.set_physics_process(false)
 	scene.traffic.set_physics_process(false)

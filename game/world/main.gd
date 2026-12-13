@@ -12,7 +12,11 @@ var aerial := true
 var pitch := 0.0
 const TrafficCar = preload("res://game/vehicles/traffic_car.gd")
 const TrafficManager = preload("res://game/traffic/traffic_manager.gd")
+## Optionaler Szenen-/Testbestand; leer verwendet er Bobby und Steve.
+var traffic_roster: Array[Dictionary] = []
 var traffic: TrafficManager
+const TripDialogue = preload("res://game/dialogue/trip_dialogue.gd")
+var dialogue: Node
 var interact_hint: Label
 var stop_button: Button
 var interaction_open := false
@@ -223,6 +227,8 @@ func _ready() -> void:
 	overview.look_at(Vector3(2, 0, 12))
 
 	traffic = TrafficManager.new()
+	if not traffic_roster.is_empty():
+		traffic.roster.assign(traffic_roster)
 	add_child(traffic)
 	patrol = PatrolDispatch.new()
 	patrol.scene = self
@@ -315,6 +321,9 @@ func _ready() -> void:
 	equipment = PlayerEquipment.new()
 	equipment.scene = self
 	add_child(equipment)
+	dialogue = TripDialogue.new()
+	dialogue.scene = self
+	add_child(dialogue)
 	compliance = NpcCompliance.new()
 	compliance.scene = self
 	add_child(compliance)
@@ -348,6 +357,16 @@ func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_F9:
 		get_tree().change_scene_to_file("res://prototypes/body_physics/body_lab.tscn")
 		return
+	if is_instance_valid(dialogue) and dialogue.active:
+		if (
+			event is InputEventKey
+			and event.pressed
+			and not event.echo
+			and event.keycode in [KEY_E, KEY_SPACE]
+		):
+			dialogue.advance()
+		if not event is InputEventMouseMotion:
+			return
 	if climber.active:
 		return
 	if document_view.visible:
@@ -493,6 +512,7 @@ func _physics_process(delta: float) -> void:
 	)
 	if (
 		document_mode.active
+		or (is_instance_valid(dialogue) and dialogue.active)
 		or document_view.visible
 		or radio_open
 		or interaction_open
@@ -582,6 +602,7 @@ func can_interact() -> bool:
 	if (
 		equipment.state != equipment.State.HOLSTERED
 		or document_mode.active
+		or (is_instance_valid(dialogue) and dialogue.active)
 		or document_view.visible
 		or radio_open
 		or inventory_view.visible
@@ -672,6 +693,9 @@ func refresh_encounter_ui() -> void:
 	if feedback_time > 0:
 		interact_hint.text += ("\n" if not interact_hint.text.is_empty() else "") + feedback
 
+	if is_instance_valid(dialogue) and dialogue.active:
+		interact_hint.text = ""
+
 
 ## Öffnet die zum Fahrerzustand passenden Gesprächsaktionen.
 func open_interaction() -> void:
@@ -712,6 +736,8 @@ func open_interaction() -> void:
 		)
 	if not menu_car.pickup_reserved:
 		interaction_actions.append("Dokumente anfordern")
+	if dialogue.can_start(menu_car):
+		interaction_actions.append("Grund für Fahrt fragen")
 	interaction_index = 0
 	interaction_open = true
 	interaction_panel.visible = true
@@ -750,6 +776,8 @@ func confirm_interaction() -> void:
 	var action := interaction_actions[interaction_index]
 	var succeeded := true
 	match action:
+		"Grund für Fahrt fragen":
+			succeeded = dialogue.begin(car)
 		"Dokumente anfordern":
 			succeeded = document_view.open_view(car)
 		"Aussteigen lassen":

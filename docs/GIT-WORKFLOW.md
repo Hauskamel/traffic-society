@@ -56,3 +56,7 @@ PR #5 ist mit „Merge Körperphysik“ nach `develop` zusammengeführt. Künfti
 ## Funkgerät-Vorschau
 
 `feature/policeWalkieTalkie` basiert auf dem strukturierten `develop`. Der Branch enthält LCD und drei verbundene Einsatzknöpfe mit begrenzten Anforderungen, verzögertem Spawn sowie Fahrzeugen/Besatzungen. Die Einsatzkräfte steigen aus und laufen umher; fachliche Aufgaben folgen später.
+
+## Dialog-Grundlage
+
+`feature/dialog` zweigt vom aktuellen `feature/policeWalkieTalkie` ab, damit der neue Gesprächsstand die vorhandenen Einsatzkräfte behält. `develop` wird dadurch nicht verändert. Der Dialog-PR vergleicht zunächst mit dem Funk-Branch; nach dessen Übernahme kann er auf `develop` umgestellt werden.
